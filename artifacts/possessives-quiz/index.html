@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My, Your, His, Her Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one centred quiz card on a sky gradient, same family as the other English quizzes. */
+  :root{
+    --sky:#bfe6ff; --sky2:#e9f7ff; --ink:#1f2a44; --muted:#5a6785; --ok:#2e9e44; --ko:#e53935;
+    --card:#ffffff; --accent:#ff8a00; --accent2:#7c4dff; --listen:#00a3a3;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 60%,#fff8e6 100%);
+    background-color:var(--sky2);
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding-block:18px 40px;
+        padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  h1{font-size:clamp(22px,4vw,32px);margin:0;font-weight:700;letter-spacing:.3px;text-wrap:balance}
+  h1 span{color:var(--accent)}
+  .score{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.08);white-space:nowrap}
+  .bar{height:14px;background:#ffffffaa;border-radius:999px;overflow:hidden;margin-bottom:16px;box-shadow:inset 0 2px 3px rgba(0,0,0,.08)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcc00,var(--accent));border-radius:999px;transition:width .4s}
+  .card{background:var(--card);border-radius:28px;padding:22px 20px 24px;box-shadow:0 8px 0 rgba(31,42,68,.08),0 14px 30px rgba(31,42,68,.08)}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:600;color:var(--muted)}
+  .tag{font-size:14px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .tag.L{background:#dff7f5;color:#00706f}.tag.M{background:#f1ebff;color:#5a2fd0}
+  .pic{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+       background:linear-gradient(180deg,#f3fbff,#fffdf3);border-radius:22px;padding:14px;min-height:130px;margin-bottom:14px;border:3px dashed #d6e8f5}
+  .emo{font-size:72px;line-height:1}
+  .pic svg.cl{width:110px;height:110px}
+  .listen{display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(180deg,#e6fbf9,#f6fffe);
+          border:3px dashed #9fe3dd;border-radius:22px;padding:16px;margin-bottom:14px}
+  .listen .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .lbtn{border:none;font:inherit;font-weight:600;font-size:22px;padding:14px 26px;border-radius:999px;cursor:pointer;color:#fff;
+        background:var(--listen);box-shadow:0 5px 0 #007a7a}
+  .lbtn.slow{background:#fff;color:#007a7a;box-shadow:0 5px 0 #9fe3dd;border:3px solid #9fe3dd;padding:11px 20px;font-size:19px}
+  .lbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #007a7a}
+  .lbtn.playing{animation:pulse .8s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  .fill{font-size:clamp(22px,4vw,28px);font-weight:600;background:#fff;border-radius:14px;padding:8px 16px;border:2px solid #9fe3dd}
+  .heard{margin-top:8px;text-align:center;font-size:18px;color:var(--muted)}
+  .heard b{color:var(--ink)}
+  .q{font-size:clamp(20px,3.6vw,26px);font-weight:600;margin:4px 0 16px;line-height:1.35}
+  .q u{text-decoration-color:var(--accent);text-decoration-thickness:3px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{border:3px solid #dfe7f5;background:#fff;border-radius:18px;padding:14px 12px;font:inherit;font-size:20px;font-weight:500;color:var(--ink);
+       cursor:pointer;text-align:center;transition:transform .1s,border-color .15s,background .15s;box-shadow:0 4px 0 #dfe7f5;min-height:62px}
+  .opt:hover:not(:disabled){border-color:#9ec2ff;transform:translateY(-2px)}
+  .opt:focus-visible,.btn:focus-visible,.lbtn:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+  .opt:disabled{cursor:default}
+  .opt .op{display:flex;align-items:center;justify-content:center;gap:4px;min-height:90px}
+  .opt .op .emo{font-size:58px}
+  .opt .op svg.cl{width:84px;height:84px}
+  .opt.ok{border-color:var(--ok);background:#e8f7ec;box-shadow:0 4px 0 #a8dcb4}
+  .opt.ko{border-color:var(--ko);background:#fdecec;box-shadow:0 4px 0 #f3b0ae;animation:shake .35s}
+  .opt.dim{opacity:.55}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .fb{min-height:34px;margin:16px 0 4px;font-size:21px;font-weight:600;text-align:center}
+  .fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)}
+  .nav{display:flex;justify-content:center;margin-top:8px}
+  .btn{border:none;font:inherit;font-weight:600;font-size:20px;padding:12px 26px;border-radius:999px;cursor:pointer;color:#fff;background:var(--accent2);box-shadow:0 5px 0 #5432c4}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #5432c4}
+  .btn.alt{background:var(--accent);box-shadow:0 5px 0 #c96a00}
+  .btn.teal{background:var(--listen);box-shadow:0 5px 0 #007a7a}
+  .btn.ghost{background:#fff;color:var(--accent2);box-shadow:0 5px 0 #d9ccff;border:3px solid #d9ccff}
+  .end{text-align:center}
+  .end .stars{font-size:56px;letter-spacing:6px;margin:8px 0}
+  .end .big{font-size:44px;font-weight:700;margin:6px 0}
+  .end p{font-size:20px}
+  .split{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:18px;color:var(--muted)}
+  .split span{background:#f7f9ff;border-radius:999px;padding:6px 14px}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .start{text-align:center}
+  .start .emo{font-size:52px}
+  .start p{font-size:19px;line-height:1.45}
+  .tbl{overflow-x:auto;margin:12px 0}
+  table{border-collapse:separate;border-spacing:0 6px;margin:0 auto;font-size:19px}
+  th{font-size:15px;color:var(--muted);font-weight:600;padding:0 14px;text-transform:uppercase;letter-spacing:.06em}
+  td{background:#f7f9ff;padding:6px 16px}
+  td:first-child{border-radius:12px 0 0 12px} td:last-child{border-radius:0 12px 12px 0}
+  td.a{color:#c25e00;font-weight:600} td.p{color:#5a2fd0;font-weight:600}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .confetti b{position:absolute;top:-20px;font-size:26px;animation:fall 1.6s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}.lbtn.playing,.opt.ko{animation:none}}
+  @media (max-width:480px){
+    .opts{grid-template-columns:1fr}
+    .opts.pics{grid-template-columns:1fr 1fr}
+    .opts.pics .op{gap:2px;min-height:74px} .opts.pics .op .emo{font-size:44px} .opts.pics .op svg.cl{width:60px;height:60px}
+    .opts.pics .opt{padding:10px 6px}
+    .emo{font-size:60px}
+    table{font-size:17px} td{padding:6px 10px} th{padding:0 8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎒 My, your, <span>his, her</span>… 🐶</h1>
+    <div class="score" id="score">⭐ 0</div>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+  <main class="card" id="app"></main>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+/* ---------- Clothes drawings (inline SVG) ---------- */
+const COL={red:'#e53935',blue:'#1e6ff0',green:'#2e9e44',yellow:'#fdd835',pink:'#f48fb1'};
+function svg(item,color){
+  const f=COL[color]||color, s='stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  let g='';
+  if(item==='tshirt') g=`<path ${s} fill="${f}" d="M30 16 L42 10 Q50 19 58 10 L70 16 L89 33 L77 46 L70 39 L70 90 L30 90 L30 39 L23 46 L11 33 Z"/>`;
+  if(item==='hat') g=`<path ${s} fill="${f}" d="M30 64 L33 30 Q50 20 67 30 L70 64 Z"/><ellipse ${s} fill="${f}" cx="50" cy="66" rx="42" ry="9"/><path ${s} fill="none" d="M32 54 L68 54"/>`;
+  return `<svg class="cl" viewBox="0 0 100 100" aria-hidden="true">${g}</svg>`;
+}
+const part=p=> typeof p==='string'?`<span class="emo">${p}</span>`:svg(p[0],p[1]);
+const pic=(...ps)=>`<div class="pic">${ps.map(part).join('')}</div>`;
+const op =(...ps)=>({p:`<div class="op">${ps.map(part).join('')}</div>`});
+const G='👧', B='👦', I='🙋', Y='👉', T='👫';
+
+/* ---------- 50 questions: the FIRST option is always the correct one ----------
+   L = listening (the sentence is only heard, never written before answering)
+   M = multiple choice (no audio)                                              */
+const Q=[
+ // ===== 🎧 LISTENING (25) =====
+ // -- Which word do you hear? --
+ {m:'L', say:"This is my book.", pic:pic('📕'), q:"Which word do you hear?", o:["my","your","his","her"]},
+ {m:'L', say:"Is this your pencil?", pic:pic('✏️'), q:"Which word do you hear?", o:["your","my","our","their"]},
+ {m:'L', say:"His bike is red.", pic:pic('🚲'), q:"Which word do you hear?", o:["his","her","its","my"]},
+ {m:'L', say:"Her cat is very small.", pic:pic('🐱'), q:"Which word do you hear?", o:["her","his","our","your"]},
+ {m:'L', say:"Our house is big.", pic:pic('🏠'), q:"Which word do you hear?", o:["our","your","their","my"]},
+ {m:'L', say:"Their dog is black.", pic:pic('🐕'), q:"Which word do you hear?", o:["their","our","his","her"]},
+ {m:'L', say:"The bird is in its nest.", pic:pic('🐦'), q:"Which word do you hear?", o:["its","his","her","their"]},
+ {m:'L', say:"That bag is mine.", pic:pic('🎒'), q:"Which word do you hear?", o:["mine","yours","his","hers"]},
+ {m:'L', say:"The red ball is hers.", pic:pic('🔴'), q:"Which word do you hear?", o:["hers","his","mine","ours"]},
+ {m:'L', say:"These sweets are ours.", pic:pic('🍬','🍭'), q:"Which word do you hear?", o:["ours","yours","theirs","mine"]},
+ // -- Which picture? --
+ {m:'L', say:"This is his ball.", q:"Which picture is it?", pics:true, o:[op(B,'⚽'),op(G,'⚽'),op(T,'⚽'),op('🐶','⚽')]},
+ {m:'L', say:"This is her guitar.", q:"Which picture is it?", pics:true, o:[op(G,'🎸'),op(B,'🎸'),op(T,'🎸'),op('🐵','🎸')]},
+ {m:'L', say:"This is their cake.", q:"Which picture is it?", pics:true, o:[op(T,'🎂'),op(G,'🎂'),op(B,'🎂'),op('🐱','🎂')]},
+ {m:'L', say:"The dog is eating its bone.", q:"Which picture is it?", pics:true, o:[op('🐶','🦴'),op(B,'🦴'),op(G,'🦴'),op(T,'🦴')]},
+ {m:'L', say:"Her hat is red.", q:"Which picture is it?", pics:true, o:[op(G,['hat','red']),op(G,['hat','blue']),op(B,['hat','red']),op(B,['hat','blue'])]},
+ {m:'L', say:"His T-shirt is blue.", q:"Which picture is it?", pics:true, o:[op(B,['tshirt','blue']),op(B,['tshirt','red']),op(G,['tshirt','blue']),op(G,['tshirt','red'])]},
+ {m:'L', say:"Their cat is black.", q:"Which picture is it?", pics:true, o:[op(T,'🐈‍⬛'),op(T,'🐈'),op(B,'🐈‍⬛'),op(G,'🐈‍⬛')]},
+ {m:'L', say:"This is her bike.", q:"Which picture is it?", pics:true, o:[op(G,'🚲'),op(B,'🚲'),op(T,'🚲'),op('🐵','🚲')]},
+ // -- Which sentence do you hear? --
+ {m:'L', say:"This is your umbrella.", pic:pic('☂️'), q:"Which sentence do you hear?", o:["This is your umbrella.","This is my umbrella.","This is our umbrella.","This is her umbrella."]},
+ {m:'L', say:"Is this book yours?", pic:pic('📘'), q:"Which sentence do you hear?", o:["Is this book yours?","Is this book mine?","Is this book ours?","Is this book hers?"]},
+ {m:'L', say:"Their teacher is very nice.", pic:pic('👩‍🏫'), q:"Which sentence do you hear?", o:["Their teacher is very nice.","Our teacher is very nice.","Your teacher is very nice.","His teacher is very nice."]},
+ {m:'L', say:"The cat is playing with its tail.", pic:pic('🐈'), q:"Which sentence do you hear?", o:["The cat is playing with its tail.","The cat is playing with his tail.","The cat is playing with her tail.","The cat is playing with their tail."]},
+ // -- Listen and complete --
+ {m:'L', say:"Look at Sara. She has got a new bag.", pic:pic('👜'), fill:"___ bag is new.", q:"Listen and complete:", o:["Her","His","Its","Their"]},
+ {m:'L', say:"Look at Tom. He has got a new bike.", pic:pic('🚲'), fill:"___ bike is new.", q:"Listen and complete:", o:["His","Her","Its","Our"]},
+ {m:'L', say:"Look at Mark and Lucy. They have got a big dog.", pic:pic('🐕'), fill:"___ dog is big.", q:"Listen and complete:", o:["Their","His","Her","Our"]},
+
+ // ===== ✏️ MULTIPLE CHOICE (25) =====
+ {m:'M', pic:pic(I,'📕'), q:"I have got a book. This is ___ book.", o:["my","me","I","mine"]},
+ {m:'M', pic:pic(B,'🐶'), q:"Tom has got a dog. ___ dog is brown.", o:["His","Her","He","Its"]},
+ {m:'M', pic:pic(G,'🐱'), q:"Anna has got a cat. ___ cat is white.", o:["Her","His","She","Hers"]},
+ {m:'M', pic:pic(T,'⚽'), q:"They have got a ball. ___ ball is new.", o:["Their","There","They","Our"]},
+ {m:'M', pic:pic(Y,'🎒'), q:"Is this ___ bag?", o:["your","you","yours","you're"]},
+ {m:'M', pic:pic('🐦'), q:"The bird is in ___ nest.", o:["its","it's","it","his"]},
+ {m:'M', pic:pic(T,'🏠'), q:"We live here. This is ___ house.", o:["our","we","us","ours"]},
+ {m:'M', pic:pic(B), q:"Hello! I am Alberto. ___ name is Alberto.", o:["My","I","Me","Mine"]},
+ {m:'M', pic:pic(G), q:"What's ___ name? Her name is Anna.", o:["her","she","his","hers"]},
+ {m:'M', pic:pic(B), q:"What's ___ name? His name is Tom.", o:["his","he","her","him"]},
+ {m:'M', pic:pic('🐘'), q:"The elephant has got big ears. ___ ears are big.", o:["Its","It's","His","It"]},
+ {m:'M', pic:pic(I,'🖊️'), q:"Which sentence is correct?", o:["This is my pen.","This is me pen.","This is I pen.","This is mine pen."]},
+ {m:'M', pic:pic(T,'🐈'), q:"Which sentence is correct?", o:["Their cat is fat.","There cat is fat.","They cat is fat.","Theirs cat is fat."]},
+ {m:'M', pic:pic(G,'🐰'), q:"Which sentence is correct?", o:["She loves her rabbit.","She loves his rabbit.","She loves she rabbit.","She loves hers rabbit."]},
+ {m:'M', pic:pic('🤔'), q:"I → my,  you → your,  he → ___", o:["his","her","him","he's"]},
+ {m:'M', pic:pic('🤔'), q:"I → my,  he → his,  she → ___", o:["her","she","his","its"]},
+ {m:'M', pic:pic('🤔'), q:"I → my,  you → your,  we → ___", o:["our","we","us","their"]},
+ {m:'M', pic:pic('🤔'), q:"he → his,  she → her,  they → ___", o:["their","they","there","our"]},
+ {m:'M', pic:pic('🤔'), q:"he → his,  she → her,  it → ___", o:["its","it's","it","his"]},
+ // possessive pronouns
+ {m:'M', pic:pic(I,'📗'), q:"I have got a green book. The green book is ___ .", o:["mine","my","me","I"]},
+ {m:'M', pic:pic(G,['tshirt','pink']), q:"Anna has got a pink T-shirt. The pink T-shirt is ___ .", o:["hers","her","she","his"]},
+ {m:'M', pic:pic(B,['hat','blue']), q:"Tom has got a blue hat. The blue hat is ___ .", o:["his","he","him","hers"]},
+ {m:'M', pic:pic(Y,'✏️'), q:"Is this pencil ___ ?", o:["yours","your","you","you're"]},
+ {m:'M', pic:pic(T,'🐶'), q:"My friends have got a dog. The dog is ___ .", o:["theirs","their","they","there"]},
+ {m:'M', pic:pic(T,'🏡'), q:"It's our house. = The house is ___ .", o:["ours","our","us","we"]},
+];
+
+/* ---------- App ---------- */
+const app=document.getElementById('app'), bar=document.getElementById('bar'), scoreEl=document.getElementById('score');
+let order=[], idx=0, score=0, wrong=[], answered=false, scoreL=0, scoreM=0;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let actx=null;
+function tone(ok){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const notes= ok?[523,659,784]:[330,247];
+    notes.forEach((fq,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=fq;
+      g.gain.setValueAtTime(.0001,actx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(ok?.18:.08,actx.currentTime+i*.11+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+i*.11+.22);o.connect(g).connect(actx.destination);o.start(actx.currentTime+i*.11);o.stop(actx.currentTime+i*.11+.25)});
+  }catch(e){}
+}
+function say(text,slow,btn){
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-GB'; u.rate=slow?.6:.85;
+    const vs=speechSynthesis.getVoices();
+    const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));
+    if(v)u.voice=v;
+    if(btn){btn.classList.add('playing'); u.onend=u.onerror=()=>btn.classList.remove('playing');}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function confetti(){
+  const box=document.getElementById('confetti'); const set=['⭐','🎉','🎒','🐶','🐱','✨'];
+  for(let i=0;i<18;i++){const b=document.createElement('b');b.textContent=set[i%set.length];b.style.left=Math.random()*100+'vw';
+    b.style.animationDelay=(Math.random()*.4)+'s';box.appendChild(b);setTimeout(()=>b.remove(),2200)}
+}
+
+const LIST=[...Q.keys()].filter(i=>Q[i].m==='L'), MC=[...Q.keys()].filter(i=>Q[i].m==='M');
+
+function startScreen(){
+  try{speechSynthesis.cancel()}catch(e){}
+  bar.style.width='0%'; scoreEl.textContent='⭐ 0';
+  const rows=[['I','my','mine'],['you','your','yours'],['he','his','his'],['she','her','hers'],['it','its','–'],['we','our','ours'],['they','their','theirs']];
+  app.innerHTML=`<div class="start">
+    <div class="emo">🎒📕🐶🎸⚽</div>
+    <h2 style="font-size:28px;margin:10px 0">Hello, Alberto! 👋</h2>
+    <p><b>50 questions</b> about <b>possessives</b>:<br>25 🎧 listening + 25 ✏️ multiple choice</p>
+    <div class="tbl"><table>
+      <tr><th></th><th>+ noun</th><th>alone</th></tr>
+      ${rows.map(r=>`<tr><td>${r[0]}</td><td class="a">${r[1]}</td><td class="p">${r[2]}</td></tr>`).join('')}
+    </table></div>
+    <p style="font-size:17px;color:var(--muted)"><span style="color:#c25e00;font-weight:600">This is <u>my</u> book.</span> &nbsp;→&nbsp; <span style="color:#5a2fd0;font-weight:600">The book is <u>mine</u>.</span></p>
+    <p style="font-size:16px;color:var(--muted)">🎧 In the listening questions, tap <b>Listen</b> (or 🐢 <b>Slow</b>) as many times as you want.</p>
+    <div class="row">
+      <button class="btn" id="go">Start all 50 ▶</button>
+      <button class="btn alt" id="mix">Mixed order 🔀</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn teal" id="onlyL">🎧 Only listening (25)</button>
+      <button class="btn ghost" id="onlyM">✏️ Only multiple choice (25)</button>
+    </div></div>`;
+  document.getElementById('go').onclick=()=>begin([...LIST,...MC]);
+  document.getElementById('mix').onclick=()=>begin(shuffle([...Q.keys()]));
+  document.getElementById('onlyL').onclick=()=>begin(shuffle(LIST));
+  document.getElementById('onlyM').onclick=()=>begin(shuffle(MC));
+}
+function begin(list){order=list; idx=0; score=0; scoreL=0; scoreM=0; wrong=[]; render();}
+
+function render(){
+  answered=false;
+  const n=order.length, q=Q[order[idx]], L=q.m==='L';
+  bar.style.width=(idx/n*100)+'%'; scoreEl.textContent='⭐ '+score;
+  const opts=shuffle(q.o.map((o,i)=>({o,ok:i===0})));
+  app.innerHTML=`
+    <div class="meta"><span>Question ${idx+1} / ${n}</span>
+      <span class="tag ${q.m}">${L?'🎧 Listening':'✏️ Multiple choice'}</span></div>
+    ${L?`<div class="listen">
+        ${q.pic?q.pic.replace('class="pic"','class="pic" style="margin:0;min-height:0;border:none;background:none;padding:0"'):''}
+        <div class="row"><button class="lbtn" id="spk">🔊 Listen</button><button class="lbtn slow" id="slow">🐢 Slow</button></div>
+        ${q.fill?`<div class="fill">${q.fill}</div>`:''}
+      </div>`:(q.pic||'')}
+    <p class="q">${L?q.q:q.q.replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p>
+    <div class="opts ${q.pics?'pics':''}" id="opts">
+      ${opts.map((x,i)=>`<button class="opt" data-i="${i}">${typeof x.o==='string'?x.o:x.o.p}</button>`).join('')}
+    </div>
+    <div class="fb" id="fb"></div>
+    <div class="heard" id="heard"></div>
+    <div class="nav"><button class="btn" id="next" hidden>${idx+1<n?'Next ▶':'Finish 🏁'}</button></div>`;
+  if(L){
+    const spk=document.getElementById('spk'), slow=document.getElementById('slow');
+    spk.onclick=()=>say(q.say,false,spk);
+    slow.onclick=()=>say(q.say,true,slow);
+    setTimeout(()=>say(q.say,false,spk),350);
+  }
+  app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>choose(btn,opts,q));
+  document.getElementById('next').onclick=()=>{idx++; idx<n?render():finish();};
+}
+
+function choose(btn,opts,q){
+  if(answered)return; answered=true;
+  const i=+btn.dataset.i, ok=opts[i].ok, fb=document.getElementById('fb'), L=q.m==='L';
+  app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true; if(opts[j].ok)b.classList.add('ok'); else if(j!==i)b.classList.add('dim');});
+  const right=q.o[0], rtxt=typeof right==='string'?right:'';
+  if(ok){score++; L?scoreL++:scoreM++; fb.className='fb ok';
+    fb.textContent=['Well done! 🎉','Great job! 🌟','Super! 👏','Fantastic! 🥳','Excellent! ⭐'][Math.floor(Math.random()*5)];
+    tone(true); confetti();}
+  else{btn.classList.add('ko'); wrong.push(order[idx]); fb.className='fb ko';
+    fb.textContent= rtxt?`Oops! The answer is: ${rtxt}`:'Oops! Look at the green one 👀'; tone(false);}
+  if(L) document.getElementById('heard').innerHTML=`You heard: <b>“${q.say}”</b>`;
+  scoreEl.textContent='⭐ '+score;
+  const nx=document.getElementById('next'); nx.hidden=false; nx.focus();
+}
+
+function finish(){
+  try{speechSynthesis.cancel()}catch(e){}
+  const n=order.length, pct=score/n;
+  const nL=order.filter(i=>Q[i].m==='L').length, nM=n-nL;
+  bar.style.width='100%';
+  const stars= pct>=.9?'⭐⭐⭐':pct>=.6?'⭐⭐☆':pct>=.3?'⭐☆☆':'☆☆☆';
+  const msg= pct>=.9?'Amazing! You are a star! 🏆':pct>=.6?'Very good! 👍':pct>=.3?'Good try! Keep practising! 💪':"Let's try again! 😊";
+  app.innerHTML=`<div class="end">
+    <div class="stars">${stars}</div>
+    <div class="big">${score} / ${n}</div>
+    <div class="split">${nL?`<span>🎧 Listening: <b>${scoreL} / ${nL}</b></span>`:''}${nM?`<span>✏️ Multiple choice: <b>${scoreM} / ${nM}</b></span>`:''}</div>
+    <p>${msg}</p>
+    <div class="row">
+      ${wrong.length?`<button class="btn alt" id="rw">Try my mistakes again (${wrong.length}) 🔁</button>`:''}
+      <button class="btn" id="again">Play again ▶</button>
+    </div></div>`;
+  if(pct>=.6)confetti();
+  const rw=document.getElementById('rw'); if(rw)rw.onclick=()=>begin(shuffle(wrong));
+  document.getElementById('again').onclick=startScreen;
+}
+
+try{speechSynthesis.getVoices()}catch(e){}
+startScreen();
+</script>
+</body>
+</html>
