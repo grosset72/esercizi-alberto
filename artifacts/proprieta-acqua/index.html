@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le proprietà dell’acqua</title>
+<meta name="claude:search" content="Esercizio interattivo di scienze per la scuola primaria sulle proprietà dell’acqua: tensione superficiale, capillarità e acqua come solvente dei sali. Schede illustrate con disegni e un quiz a scelta multipla di 20 domande con spiegazioni e punteggio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#5f6670; --line:#e3ded3;
+    --accent:#2b6cb0; --accent-soft:#e6f0fa; --ok:#1f8a4c; --ok-soft:#e5f5ec; --ko:#c2412d; --ko-soft:#fbeae6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{padding:32px 20px 8px;max-width:980px;margin:0 auto}
+  h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+  header p{margin:0;color:var(--muted)}
+  nav{max-width:980px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+  nav button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
+  nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:20px}
+  .sec{margin:30px 0 12px;font-size:1.35rem;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .def{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .def .pic{background:#fbfaf7;border-radius:12px;height:150px;display:flex;align-items:center;justify-content:center}
+  .def .pic svg{height:140px;width:auto;max-width:100%}
+  .def.wide{grid-column:1/-1}
+  .def.wide .pic{height:auto;padding:12px;gap:20px;flex-wrap:wrap}
+  .def.wide .pic svg{height:210px}
+  .def h2{margin:4px 0 0;font-size:1.25rem}
+  .def p{margin:0}
+  .def .ex{color:var(--muted);font-size:.95rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:999px;align-self:flex-start}
+  .scheme{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .scheme h2{margin:0 0 10px;font-size:1.1rem}
+  .tree{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+  .tree+.tree{margin-top:10px}
+  .tree span{background:#f1efe9;padding:4px 10px;border-radius:8px}
+  .tree i{font-style:normal;color:var(--muted)}
+  /* quiz */
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:720px;margin:0 auto}
+  .progress{height:8px;background:#eee9df;border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:var(--accent);width:0;transition:width .3s}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.9rem;margin-bottom:10px}
+  .qimg{background:#fbfaf7;border-radius:14px;display:flex;justify-content:center;padding:10px;margin-bottom:14px}
+  .qimg svg{width:100%;max-width:340px;height:auto;max-height:240px}
+  .qtext{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt b{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#f1efe9;align-items:center;justify-content:center;flex:none}
+  .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:14px;padding:12px 14px;border-radius:12px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-soft);color:#14532d}
+  .fb.ko{background:var(--ko-soft);color:#7c2d12}
+  .actions{display:flex;justify-content:flex-end;margin-top:16px}
+  .btn{font:inherit;font-weight:800;background:var(--accent);color:#fff;border:0;padding:12px 22px;border-radius:12px;cursor:pointer;margin:4px 2px}
+  .btn:disabled{opacity:.35;cursor:default}
+  .result{text-align:center}
+  .result .score{font-size:3rem;font-weight:800;margin:6px 0}
+  .review{text-align:left;margin:18px 0;display:grid;gap:8px}
+  .review div{padding:10px 12px;border-radius:10px;font-size:.95rem}
+  .review .r-ok{background:var(--ok-soft)} .review .r-ko{background:var(--ko-soft)}
+  [hidden]{display:none!important}
+  footer{max-width:980px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.85rem}
+</style>
+
+</head>
+<body>
+<header>
+  <h1>Le proprietà dell’acqua 💧</h1>
+  <p>Tensione superficiale, capillarità e acqua che scioglie i sali: leggi le schede con i disegni, poi mettiti alla prova con il quiz di 20 domande.</p>
+</header>
+<nav role="tablist">
+  <button role="tab" id="tab-def" aria-selected="true">📘 Schede</button>
+  <button role="tab" id="tab-quiz" aria-selected="false">✏️ Quiz (20 domande)</button>
+</nav>
+
+<main>
+  <section id="view-def">
+    <div class="scheme">
+      <h2>Lo schema in breve</h2>
+      <div class="tree">
+        <span>Tensione superficiale</span><i>→ in superficie l’acqua fa una</i><span>“pellicola” elastica</span><i>→ regge il</i><span>gerride</span><span>la graffetta</span><i>e fa le</i><span>gocce tonde</span><i>(il sapone la indebolisce)</i>
+      </div>
+      <div class="tree">
+        <span>Capillarità</span><i>→ l’acqua</i><span>sale da sola</span><i>negli</i><span>spazi sottilissimi</span><i>→</i><span>carta assorbente</span><span>spugna</span><span>zolletta</span><span>piante</span>
+      </div>
+      <div class="tree">
+        <span>Acqua (solvente)</span><i>+</i><span>sale (soluto)</span><i>→</i><span>soluzione</span><i>→ troppo sale:</i><span>soluzione satura</span><i>→ l’acqua evapora e restano i</i><span>cristalli di sale</span>
+      </div>
+    </div>
+    <div id="defs"></div>
+  </section>
+
+  <section id="view-quiz" hidden>
+    <div class="quiz" id="quiz"></div>
+  </section>
+</main>
+<footer>Esperimenti da provare a casa (con un adulto): la graffetta che galleggia, il pepe che scappa dal sapone, la carta assorbente nell’acqua colorata, il sale che si scioglie e poi ricompare.</footer>
+
+<script>
+/* ---------- Disegni SVG ---------- */
+const FONT='font-family="Nunito,sans-serif"';
+const W='#cfe6f8', WS='#5a9bd4', INK='#7fb6f0', GL='#6b7280';
+let uid=0;
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+const arrowMarker=(id,col)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`;
+const S=(inner,h=210,defs='')=>`<svg viewBox="0 0 300 ${h}" xmlns="http://www.w3.org/2000/svg" role="img"><defs>${defs}</defs>${inner}</svg>`;
+const txt=(x,y,t,size=12,col='#333',w=700)=>`<text x="${x}" y="${y}" ${FONT} font-size="${size}" font-weight="${w}" fill="${col}" text-anchor="middle">${t}</text>`;
+/* bicchiere: centro, bordo alto, fondo, larghezza, livello (0..1), colore acqua, cose dentro */
+function glass(cx,top,bot,w,lvl,fill=W,inner=''){
+  const tl=cx-w/2,tr=cx+w/2,bl=tl+8,br=tr-8,xl=y=>tl+(y-top)/(bot-top)*8,xr=y=>tr-(y-top)/(bot-top)*8,wy=bot-(bot-top)*lvl;
+  const water=lvl>0?`<path d="M${xl(wy)} ${wy} L${xr(wy)} ${wy} L${br} ${bot} L${bl} ${bot}Z" fill="${fill}"/><line x1="${xl(wy)}" y1="${wy}" x2="${xr(wy)}" y2="${wy}" stroke="${WS}" stroke-width="2"/>`:'';
+  return `${water}${inner}<path d="M${tl} ${top} L${bl} ${bot} L${br} ${bot} L${tr} ${top}" fill="none" stroke="${GL}" stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+const grain=(x,y,s=4,rot=0)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" fill="#fff" stroke="#8a8f98" stroke-width="1" transform="rotate(${rot} ${x} ${y})"/>`;
+const sun=(cx,cy)=>{const rays=[0,45,90,135,180,225,270,315].map(d=>{const a=d*Math.PI/180;return `<line x1="${cx+28*Math.cos(a)}" y1="${cy+28*Math.sin(a)}" x2="${cx+38*Math.cos(a)}" y2="${cy+38*Math.sin(a)}"/>`}).join('');
+  return `<g stroke="#f6c344" stroke-width="4" stroke-linecap="round">${rays}</g><circle cx="${cx}" cy="${cy}" r="21" fill="#f6c344"/>`};
+const spoon=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa3ad" stroke-width="5" stroke-linecap="round"/><ellipse cx="${x2}" cy="${y2}" rx="11" ry="6" fill="#c9ccd1" stroke="#8a8f98" stroke-width="1.5" transform="rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI} ${x2} ${y2})"/>`;
+const upArrows=(id,xs,y1,y2,col='#2b6cb0')=>`<g stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round">${xs.map(x=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" marker-end="url(#${id})"/>`).join('')}</g>`;
+
+const SVG={
+  /* --- tensione superficiale --- */
+  strider(){const legs=[[140,95,110,68,70],[145,96,125,78,105],[160,96,175,78,195],[165,95,200,68,230]];
+    const surf='M10 125 H62 q8 7 16 0 H97 q8 7 16 0 H187 q8 7 16 0 H222 q8 7 16 0 H290';
+    return S(`<path d="${surf} V200 H10Z" fill="#bfe0f5"/><path d="${surf}" fill="none" stroke="${WS}" stroke-width="2"/>
+    <g fill="none" stroke="#9cc7e6" stroke-width="1.5">${[70,105,195,230].map(x=>`<ellipse cx="${x}" cy="128" rx="22" ry="4"/>`).join('')}</g>
+    <g fill="none" stroke="#5b4636" stroke-width="2.5" stroke-linecap="round">${legs.map(([a,b,c,d,e])=>`<path d="M${a} ${b} Q${c} ${d} ${e} 125"/>`).join('')}<path d="M190 90 l16 -10 M192 92 l18 -2"/><path d="M193 86 q8 -14 18 -16 M195 87 q12 -8 20 -6"/></g>
+    <ellipse cx="150" cy="92" rx="36" ry="9" fill="#5b4636"/><circle cx="190" cy="89" r="7" fill="#5b4636"/><circle cx="192" cy="87" r="2" fill="#fff"/>
+    ${txt(150,175,'il gerride sull’acqua',13,'#2b4a66')}`)},
+  surface(){let lines='',dots='';const xs=[45,75,105,135,165,195,225,255],ys=[80,110,140,170];
+    for(let j=0;j<4;j++)for(let i=0;i<8;i++){const x=xs[i],y=ys[j];
+      if(i<7)lines+=`<line x1="${x}" y1="${y}" x2="${x+30}" y2="${y}" stroke="${j===0?'#2b6cb0':'#a9c9e8'}" stroke-width="${j===0?4:2}"/>`;
+      if(j<3)lines+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+30}" stroke="#a9c9e8" stroke-width="2"/>`;
+      dots+=`<circle cx="${x}" cy="${y}" r="11" fill="#7fb2e5" stroke="#4a7fb5" stroke-width="1.5"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#fff" opacity=".5"/>`}
+    return S(`<rect x="22" y="66" width="256" height="130" rx="8" fill="#eaf4fc"/>${lines}${dots}
+    ${txt(150,40,'superficie: le particelle si tengono strette',13,'#2b6cb0',800)}${txt(150,56,'come una “pellicola” elastica',12,'#5f6670')}`)},
+  clip(soap){const bowl=`<path d="M30 55 V185 q0 10 10 10 H260 q10 0 10 -10 V55" fill="none" stroke="${GL}" stroke-width="3"/>`;
+    const surf=soap?'M31 100 H269':'M31 100 H105 q45 9 90 0 H269';
+    const pc=(x,y)=>`<g transform="translate(${x} ${y}) scale(1 .35)"><path d="M-40 -10 h70 a10 10 0 0 1 0 20 h-64 a7 7 0 0 1 0 -14 h56 a3.5 3.5 0 0 1 0 7 h-46" fill="none" stroke="#7a828c" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></g>`;
+    const bottle=soap?`<rect x="212" y="6" width="34" height="44" rx="7" fill="#f6a5c0" stroke="#c0567a" stroke-width="2"/><rect x="223" y="0" width="12" height="8" fill="#c0567a"/>${txt(229,33,'sapone',10,'#7a1f43',800)}<circle cx="229" cy="64" r="4" fill="#f6a5c0"/>
+      <g fill="none" stroke="#e78bb0" stroke-width="1.5">${[[200,96,5],[215,93,4],[240,95,6],[255,92,3]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="${c}"/>`).join('')}</g>`:'';
+    return S(`<path d="${surf} V194 H31Z" fill="${W}"/><path d="${surf}" fill="none" stroke="${WS}" stroke-width="2"/>${soap?pc(130,190):pc(150,101)}${bottle}${bowl}
+    ${soap?txt(110,150,'la graffetta affonda',12,'#7c2d12'):txt(150,150,'la graffetta galleggia',12,'#2b4a66')}`)},
+  dome(){return S(`${glass(150,70,198,130,1)}<path d="M85 70 Q150 38 215 70Z" fill="${W}"/><path d="M85 70 Q150 38 215 70" fill="none" stroke="${WS}" stroke-width="2"/>
+    <ellipse cx="150" cy="10" rx="9" ry="10" fill="#e5484d"/><rect x="146" y="17" width="8" height="18" rx="2" fill="#eef3f8" stroke="${GL}" stroke-width="1.5"/><path d="M150 40 q-4 5 0 8 q4 -3 0 -8z" fill="${INK}"/>
+    <g stroke="${GL}" stroke-width="1.5" stroke-dasharray="4 3"><line x1="60" y1="70" x2="80" y2="70"/><line x1="220" y1="70" x2="240" y2="70"/></g>${txt(258,74,'bordo',11,'#5f6670')}`)},
+  drops(){const r=[[95,128,13],[150,118,9],[205,128,17],[240,108,8],[130,148,7]];
+    return S(`<path d="M25 165 Q140 30 285 100 Q180 205 25 165Z" fill="#6cc070" stroke="#3f8f46" stroke-width="2.5"/><path d="M25 165 Q160 120 285 100" fill="none" stroke="#3f8f46" stroke-width="2"/>
+    ${r.map(([x,y,s])=>`<ellipse cx="${x}" cy="${y}" rx="${s}" ry="${s*.88}" fill="#d8eefc" fill-opacity=".9" stroke="${WS}" stroke-width="1.5"/><ellipse cx="${x-s*.35}" cy="${y-s*.35}" rx="${s*.28}" ry="${s*.2}" fill="#fff"/>`).join('')}`)},
+  pepper(soap){const r=rng(soap?17:29);let d='';
+    for(let k=0;k<70;k++){const a=r()*Math.PI*2,rr=soap?60+r()*16:Math.sqrt(r())*74;d+=`<circle cx="${150+rr*Math.cos(a)}" cy="${105+rr*Math.sin(a)}" r="${1.5+r()*1.5}" fill="#3a3a3a"/>`}
+    const finger=soap?`<g transform="translate(150 105) rotate(-35)"><rect x="-13" y="0" width="26" height="150" rx="13" fill="#f2c9a5" stroke="#c99a72" stroke-width="2"/><ellipse cx="0" cy="12" rx="8" ry="7" fill="#f7ddc6"/></g>
+      <g fill="none" stroke="#e78bb0" stroke-width="1.5"><circle cx="142" cy="98" r="5"/><circle cx="158" cy="96" r="4"/><circle cx="150" cy="90" r="3"/></g>
+      <g fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#pp)"><path d="M130 85 l-22 -16"/><path d="M170 85 l22 -16"/><path d="M125 115 l-24 8"/></g>`:'';
+    return S(`<circle cx="150" cy="105" r="96" fill="#fff" stroke="#c9ccd1" stroke-width="3"/><circle cx="150" cy="105" r="80" fill="#dcefff"/>${d}${finger}`,210,arrowMarker('pp','#2b6cb0'))},
+
+  /* --- capillarità --- */
+  paperTowel(){const id='pt'+(++uid);return S(`${glass(150,90,198,120,.35,INK)}
+    <rect x="80" y="12" width="140" height="9" rx="4" fill="#f6c344" stroke="#c99a2e"/>
+    <rect x="138" y="20" width="24" height="168" fill="#fff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <path d="M138.8 188 V100 q5 -6 11 0 q6 6 11.4 0 V188Z" fill="#a9cdf3"/>
+    ${upArrows(id,[185],150,104)}${txt(230,130,'l’acqua sale',12,'#2b6cb0')}`,210,arrowMarker(id,'#2b6cb0'))},
+  tubes(){const t=[[80,28,130,'1'],[150,16,100,'2'],[215,7,62,'3']];
+    return S(`<rect x="20" y="140" width="260" height="58" rx="6" fill="${W}"/><line x1="20" y1="140" x2="280" y2="140" stroke="${WS}" stroke-width="2"/>
+    <path d="M20 125 V192 q0 6 6 6 H274 q6 0 6 -6 V125" fill="none" stroke="${GL}" stroke-width="2.5"/>
+    ${t.map(([x,w,lv,l])=>`<rect x="${x-w/2}" y="${lv}" width="${w}" height="${185-lv}" fill="${INK}"/><rect x="${x-w/2}" y="40" width="${w}" height="145" fill="#fff" fill-opacity=".15" stroke="${GL}" stroke-width="2"/>${txt(x,30,l,15,'#1f2328',800)}`).join('')}
+    <g stroke="#e5484d" stroke-width="1.5" stroke-dasharray="3 3"><line x1="40" y1="140" x2="260" y2="140"/></g>`)},
+  flower(){const pet=[0,60,120,180,240,300].map(a=>`<ellipse cx="150" cy="33" rx="13" ry="22" fill="#e3eefe" stroke="#3b82f6" stroke-width="2" transform="rotate(${a} 150 55)"/><line x1="150" y1="42" x2="150" y2="22" stroke="#7fb0f5" stroke-width="1.5" transform="rotate(${a} 150 55)"/>`).join('');
+    return S(`${glass(150,115,200,90,.65,INK)}<line x1="150" y1="190" x2="150" y2="62" stroke="#3f8f46" stroke-width="6" stroke-linecap="round"/><line x1="150" y1="188" x2="150" y2="66" stroke="#3b82f6" stroke-width="1.5"/>
+    <path d="M150 120 q-30 -8 -40 -28 q28 2 40 22z" fill="#6cc070" stroke="#3f8f46" stroke-width="1.5"/>${pet}<circle cx="150" cy="55" r="10" fill="#f6c344" stroke="#c99a2e"/>
+    ${txt(245,170,'inchiostro blu',12,'#2b6cb0')}`)},
+  plant(){const id='pl'+(++uid);return S(`<rect x="0" y="150" width="300" height="60" fill="#b98a5e"/>
+    <g fill="none" stroke="#e8d6b8" stroke-width="3" stroke-linecap="round"><path d="M150 150 V195 M150 165 l-30 22 M150 172 l28 20 M150 158 l-20 10 M150 160 l22 8"/></g>
+    <g fill="${INK}">${[[110,190],[185,196],[125,170],[178,172],[200,185],[100,175]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g>
+    <line x1="150" y1="150" x2="150" y2="40" stroke="#3f8f46" stroke-width="7" stroke-linecap="round"/>
+    ${[[1,110],[-1,85],[1,60]].map(([s,y])=>`<path d="M150 ${y} q${s*45} -25 ${s*70} -5 q${-s*40} 25 ${-s*70} 5z" fill="#6cc070" stroke="#3f8f46" stroke-width="1.5"/>`).join('')}
+    ${upArrows(id,[132],142,52)}${txt(60,140,'l’acqua sale',12,'#2b6cb0')}${txt(60,154,'dalle radici',12,'#2b6cb0')}`,210,arrowMarker(id,'#2b6cb0'))},
+  sugar(){const id='su'+(++uid);return S(`<ellipse cx="150" cy="175" rx="115" ry="22" fill="#fff" stroke="#c9ccd1" stroke-width="2.5"/><ellipse cx="150" cy="173" rx="85" ry="13" fill="#7a4a2a"/>
+    <polygon points="120,95 135,82 195,82 180,95" fill="#f7f7f7" stroke="#b8bec7"/><polygon points="180,95 195,82 195,147 180,165" fill="#ececec" stroke="#b8bec7"/>
+    <rect x="120" y="95" width="60" height="70" fill="#fff" stroke="#b8bec7"/>
+    <path d="M120.5 165 V128 q10 -6 20 0 q10 6 20 0 q10 -6 19 0 V165Z" fill="#b58a66"/><path d="M180.5 128 L194.5 115 V147 L180.5 165Z" fill="#a67a57"/>
+    ${upArrows(id,[100],160,110,'#7a4a2a')}${txt(240,60,'zolletta',12,'#5f6670')}${txt(240,74,'di zucchero',12,'#5f6670')}`,210,arrowMarker(id,'#7a4a2a'))},
+  walking(){const id='wk'+(++uid);return S(`${glass(80,80,195,90,.75,INK)}${glass(220,80,195,90,.25,INK)}
+    <path d="M90 175 V75 Q150 18 210 75 V185" fill="none" stroke="#a9cdf3" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M118 52 Q150 34 182 52" fill="none" stroke="#2b6cb0" stroke-width="3" marker-end="url(#${id})"/>
+    ${txt(80,208,'pieno',12,'#5f6670')}${txt(220,208,'era vuoto',12,'#5f6670')}`,212,arrowMarker(id,'#2b6cb0'))},
+  sponge(){const id='sp'+(++uid),r=rng(5);let h='';for(let k=0;k<22;k++)h+=`<ellipse cx="${102+r()*96}" cy="${100+r()*58}" rx="${2+r()*4}" ry="${1.5+r()*3}" fill="#c99a2e" opacity=".7"/>`;
+    return S(`<ellipse cx="150" cy="172" rx="125" ry="20" fill="${W}" stroke="${WS}" stroke-width="1.5"/>
+    <rect x="95" y="92" width="110" height="74" rx="10" fill="#f6d14b" stroke="#c99a2e" stroke-width="2"/><path d="M96 128 q27 -8 54 0 q27 8 54 0 V156 q0 9 -10 9 H106 q-10 0 -10 -9Z" fill="#d9a92f"/>${h}
+    ${upArrows(id,[225],160,105)}${txt(255,90,'si bagna',12,'#2b6cb0')}${txt(255,104,'anche sopra',12,'#2b6cb0')}`,210,arrowMarker(id,'#2b6cb0'))},
+
+  /* --- acqua solvente --- */
+  dissolve(){const id='ds'+(++uid),r=rng(9);let g1='',g2='';
+    for(let k=0;k<12;k++)g1+=grain(40+r()*30,110+r()*70,3.5,r()*90);for(let k=0;k<5;k++)g2+=grain(140+r()*20,150+r()*30,3,r()*90);
+    const fall=[[52,62],[58,72],[48,80],[60,88]].map(([x,y])=>grain(x,y,3.5,30)).join('');
+    return S(`${glass(55,95,190,66,.8,W,g1)}${spoon(25,30,55,50)}${fall}
+    ${glass(150,95,190,66,.8,W,g2)}${spoon(185,40,155,150)}<path d="M128 130 a22 8 0 1 0 44 0" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#${id})"/>
+    ${glass(245,95,190,66,.8)}
+    <g fill="#9aa3ad" ${FONT} font-size="22" font-weight="800"><text x="94" y="150">›</text><text x="189" y="150">›</text></g>
+    ${txt(55,206,'aggiungo il sale',11,'#5f6670')}${txt(150,206,'mescolo',11,'#5f6670')}${txt(245,206,'non si vede più!',11,'#5f6670')}`,212,arrowMarker(id,'#2b6cb0'))},
+  solute(){const r=rng(41);let d='';for(let k=0;k<26;k++)d+=`<circle cx="${110+r()*80}" cy="${85+r()*100}" r="3.2" fill="#9b8cf0"/>`;
+    return S(`${glass(150,50,195,120,.8,W,d)}
+    <g stroke="#8a8f98" stroke-width="1.5"><line x1="62" y1="120" x2="112" y2="120"/><line x1="238" y1="120" x2="186" y2="136"/></g>
+    ${txt(40,112,'acqua',13,'#2b6cb0',800)}${txt(40,128,'solvente',12,'#5f6670')}${txt(262,112,'sale',13,'#6a5acd',800)}${txt(262,132,'?',18,'#6a5acd',800)}`)},
+  evaporate(){const r=rng(13);let c='';for(let k=0;k<26;k++)c+=grain(105+r()*130,163+r()*16,4.5,r()*90);
+    const vap=[130,170,210].map(x=>`<path d="M${x} 150 q7 -9 0 -18 q-7 -9 0 -18 q7 -9 0 -18" fill="none" stroke="#8fc1ea" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('');
+    return S(`${sun(55,50)}<ellipse cx="170" cy="172" rx="105" ry="22" fill="#fff" stroke="#c9ccd1" stroke-width="2.5"/><ellipse cx="170" cy="171" rx="75" ry="12" fill="#e6f2fb"/>${c}${vap}
+    ${txt(250,60,'restano i cristalli',11,'#5f6670')}${txt(250,74,'di sale',11,'#5f6670')}`)},
+  saturated(){const r=rng(23);let p='';for(let k=0;k<60;k++){const x=102+r()*96,y=192-r()*22*(1-Math.abs(x-150)/55);p+=grain(x,y,3.5,r()*90)}
+    const fall=[[150,60],[156,72],[146,84],[154,98]].map(([x,y])=>grain(x,y,3.5,20)).join('');
+    return S(`${glass(150,60,195,120,.75,W,`<path d="M98 195 Q150 160 202 195Z" fill="#fff" stroke="#c9ccd1"/>${p}`)}${spoon(215,18,160,44)}${fall}
+    ${txt(255,180,'il sale resta',11,'#5f6670')}${txt(255,194,'sul fondo',11,'#5f6670')}`)},
+  hotCold(){const steam=[65,85,105].map(x=>`<path d="M${x} 62 q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/>`).join('');
+    const ice=[[205,100],[228,108]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="18" rx="3" fill="#eef7ff" stroke="#8fc1ea" stroke-width="2" transform="rotate(12 ${x+9} ${y+9})"/>`).join('');
+    return S(`${glass(85,80,185,90,.75,'#f8d9cc')}${steam}${spoon(125,40,95,150)}${glass(215,80,185,90,.75,W,ice)}
+    ${txt(85,204,'acqua calda',12,'#c2412d',800)}${txt(215,204,'acqua fredda',12,'#2b6cb0',800)}`,212)},
+  saltSand(){const r=rng(31);let s='';for(let k=0;k<55;k++){const x=47+r()*76,y=192-r()*16*(1-Math.abs(x-85)/45);s+=`<circle cx="${x}" cy="${y}" r="1.8" fill="#a6803f"/>`}
+    return S(`${glass(215,60,195,100,.75,'#e6f2fb')}${glass(85,60,195,100,.75,W,`<path d="M43 195 Q85 168 127 195Z" fill="#e3c98f"/>${s}`)}
+    ${txt(85,48,'sabbia',13,'#8a6a2e',800)}${txt(215,48,'sale',13,'#6a5acd',800)}${txt(85,206,'non si scioglie',11,'#5f6670')}${txt(215,206,'si è sciolto',11,'#5f6670')}`,212)}
+};
+
+/* ---------- Schede ---------- */
+const GROUPS=[['tensione','1. La tensione superficiale'],['capillarita','2. La capillarità'],['solvente','3. L’acqua scioglie i sali']];
+const DEFS=[
+  {g:'tensione',t:'Tensione superficiale',tag:'proprietà dell’acqua',svg:SVG.surface(),d:'Le particelle d’acqua si attirano tra loro. Quelle della superficie si tengono strette, come bambini che si danno la mano, e formano una specie di <b>pellicola elastica</b> invisibile.',ex:'Esempi: le gocce d’acqua sono tonde; un bicchiere pieno fino all’orlo fa una piccola “cupola” senza traboccare.'},
+  {g:'tensione',t:'La “pellicola” che regge',tag:'esempio',svg:SVG.strider(),d:'La pellicola della superficie può reggere oggetti leggeri, se li appoggi piano: il gerride (un insetto) ci cammina sopra e una graffetta di metallo può galleggiare.',ex:'Guarda bene: sotto le zampe l’acqua si incurva un pochino, ma non si rompe.'},
+  {g:'tensione',t:'Il sapone la indebolisce',tag:'esperimento',svg:SVG.clip(true),d:'Il sapone rende più debole la tensione superficiale: se aggiungi una goccia di sapone, la graffetta affonda e il pepe sparso sull’acqua scappa verso il bordo.',ex:'È anche per questo che con il sapone l’acqua entra meglio tra le fibre dei vestiti e li lava.'},
+  {g:'capillarita',t:'Capillarità',tag:'proprietà dell’acqua',svg:SVG.tubes(),d:'L’acqua riesce a <b>salire da sola</b> dentro spazi sottilissimi: tubicini, fibre della carta, buchini della spugna. Più lo spazio è stretto, più l’acqua sale in alto.',ex:'Nel disegno l’acqua sale di più nel tubicino 3, il più sottile.'},
+  {g:'capillarita',t:'Carta, spugna, zolletta',tag:'esempi',svg:SVG.paperTowel(),d:'La carta assorbente, la spugna e la zolletta di zucchero sono piene di spazi piccolissimi: l’acqua (o il caffè!) ci entra e risale verso l’alto.',ex:'Prova: immergi solo la punta di una striscia di carta assorbente in acqua colorata e guarda il colore che sale.'},
+  {g:'capillarita',t:'La capillarità nelle piante',tag:'natura',svg:SVG.plant(),d:'Le radici assorbono l’acqua dal terreno. L’acqua sale nel fusto dentro canali sottilissimi, anche grazie alla capillarità, e arriva fino alle foglie e ai fiori.',ex:'Prova: un fiore bianco in acqua con inchiostro blu dopo un giorno ha i petali azzurrini.'},
+  {g:'solvente',t:'L’acqua è un solvente',tag:'proprietà dell’acqua',svg:SVG.dissolve(),d:'L’acqua scioglie molte sostanze, come il sale e lo zucchero: si dividono in particelle così piccole che non si vedono più, ma ci sono ancora (l’acqua è salata!). Si ottiene una <b>soluzione</b>: l’acqua è il <b>solvente</b>, il sale è il <b>soluto</b>.',ex:'Il sale si scioglie più in fretta se l’acqua è calda e se mescoli. La sabbia invece non si scioglie.'},
+  {g:'solvente',t:'Soluzione satura',tag:'troppo sale',svg:SVG.saturated(),d:'Un bicchiere d’acqua può sciogliere solo una certa quantità di sale. Quando non ne scioglie più, la soluzione si dice <b>satura</b>: il sale in più resta sul fondo.',ex:'Nell’acqua calda se ne scioglie un pochino di più.'},
+  {g:'solvente',t:'Ritrovare il sale',tag:'evaporazione',svg:SVG.evaporate(),d:'Se lasci l’acqua salata al sole, l’acqua evapora e va nell’aria, ma il sale no: nel piattino restano piccoli <b>cristalli</b> bianchi.',ex:'Nelle saline si ricava così il sale dall’acqua del mare.'}
+];
+const card=x=>`<article class="def"><div class="pic">${x.svg}</div><span class="tag">${x.tag}</span><h2>${x.t}</h2><p>${x.d}</p><p class="ex">${x.ex}</p></article>`;
+document.getElementById('defs').innerHTML=GROUPS.map(([g,title])=>`<h2 class="sec">${title}</h2><div class="grid">${DEFS.filter(x=>x.g===g).map(card).join('')}</div>`).join('');
+
+/* ---------- Quiz ---------- */
+const TOPICS={tensione:'Tensione superficiale',capillarita:'Capillarità',solvente:'L’acqua scioglie i sali'};
+const Q=[
+  /* tensione superficiale */
+  {t:'tensione',img:SVG.strider(),q:'Questo insetto, il gerride, cammina sull’acqua senza affondare. Come ci riesce?',o:['La superficie dell’acqua fa da “pellicola” elastica e lo regge','Sotto l’acqua c’è un sasso nascosto','L’insetto vola sempre un po’ sopra l’acqua','L’acqua è dura come il ghiaccio'],a:0,e:'Le particelle d’acqua della superficie si tengono strette e formano una pellicola elastica: è la tensione superficiale. Il gerride è leggerissimo e ha zampe lunghe, così la pellicola lo regge.'},
+  {t:'tensione',img:SVG.surface(),q:'Il disegno mostra le particelle dell’acqua. Che cosa fanno quelle della superficie?',o:['Si attirano e si tengono strette, come se si dessero la mano','Scappano via nell’aria','Stanno ferme e lontane tra loro','Scendono tutte sul fondo'],a:0,e:'Le particelle in superficie sono attirate dalle vicine di lato e da quelle sotto: si tengono strette e formano una “pellicola”. Questa è la tensione superficiale.'},
+  {t:'tensione',img:SVG.clip(false),q:'Appoggi con delicatezza una graffetta di metallo sull’acqua: galleggia! Perché?',o:['La tensione superficiale la regge, come un telo','Il metallo è più leggero dell’acqua','La graffetta è vuota dentro','L’acqua del catino è salata'],a:0,e:'Di solito il metallo affonda, ma se la graffetta è appoggiata piano la “pellicola” della superficie non si rompe e la regge. Nel disegno si vede l’acqua che si incurva un pochino.'},
+  {t:'tensione',img:SVG.clip(true),q:'Nell’acqua dove galleggia la graffetta aggiungi una goccia di sapone. Che cosa succede?',o:['La graffetta affonda, perché il sapone indebolisce la “pellicola”','La graffetta galleggia ancora meglio','La graffetta salta fuori dall’acqua','Non succede niente'],a:0,e:'Il sapone indebolisce la tensione superficiale: la pellicola non riesce più a reggere la graffetta, che va a fondo.'},
+  {t:'tensione',img:SVG.dome(),q:'Riempi un bicchiere fino all’orlo e aggiungi altre gocce: l’acqua fa una piccola “cupola” sopra il bordo senza traboccare. Perché?',o:['La tensione superficiale tiene unita l’acqua, come una pelle','Il bicchiere si è allungato','L’acqua in alto è diventata ghiaccio','Il contagocce soffia l’acqua verso l’alto'],a:0,e:'La pellicola della superficie trattiene l’acqua sopra il bordo. Se aggiungi troppe gocce, a un certo punto la pellicola si rompe e l’acqua trabocca.'},
+  {t:'tensione',img:SVG.drops(),q:'Perché le gocce d’acqua sulla foglia sono tonde?',o:['Le particelle d’acqua si tengono strette e la goccia si raccoglie a pallina','Perché la foglia è tonda','Perché le gocce sono congelate','Perché la foglia le schiaccia'],a:0,e:'La tensione superficiale tira la superficie della goccia verso l’interno: così la goccia prende la forma più raccolta possibile, quella tonda.'},
+  {t:'tensione',img:SVG.pepper(true),q:'Spargi del pepe sull’acqua di un piatto e tocchi il centro con un dito sporco di sapone: il pepe scappa verso il bordo! Perché?',o:['Il sapone indebolisce la “pellicola” al centro: quella intorno tira verso il bordo e trascina il pepe','Il pepe ha paura del dito','Il dito scalda l’acqua e il pepe si sposta','Il pepe si scioglie nel sapone'],a:0,e:'Dove arriva il sapone la tensione superficiale diventa più debole; la pellicola intorno, ancora forte, tira verso il bordo e porta con sé il pepe.'},
+  /* capillarità */
+  {t:'capillarita',img:SVG.paperTowel(),q:'Immergi la punta di una striscia di carta assorbente nell’acqua colorata: l’acqua sale lungo la carta, più in alto del livello nel bicchiere. Come si chiama questo fenomeno?',o:['Capillarità','Evaporazione','Galleggiamento','Solidificazione'],a:0,e:'L’acqua risale da sola negli spazi piccolissimi tra le fibre della carta: è la capillarità.'},
+  {t:'capillarita',img:SVG.tubes(),q:'Metti nell’acqua tre tubicini di vetro di larghezza diversa. In quale l’acqua sale più in alto?',o:['Nel tubicino più sottile (il numero 3)','Nel tubo più largo (il numero 1)','In tutti sale alla stessa altezza','In nessuno: l’acqua non può salire da sola'],a:0,e:'Più il tubicino è sottile, più l’acqua sale in alto. Per questo la capillarità si vede bene negli spazi strettissimi.'},
+  {t:'capillarita',img:SVG.flower(),q:'Metti un fiore bianco in un bicchiere d’acqua con inchiostro blu. Dopo un giorno, come sono i petali?',o:['Azzurrini, perché l’acqua colorata è salita lungo il gambo','Ancora bianchissimi','Rossi','Neri e bruciati'],a:0,e:'L’acqua colorata sale lungo i canali sottilissimi del gambo e arriva fino ai petali, colorandoli.'},
+  {t:'capillarita',img:SVG.plant(),q:'Come arriva l’acqua dalle radici fino alle foglie della pianta?',o:['Sale dentro canali sottilissimi nel fusto','La porta il vento','Le foglie la prendono solo dalla pioggia','Resta sempre nelle radici e non sale'],a:0,e:'Le radici assorbono l’acqua dal terreno; poi l’acqua sale nel fusto dentro canali sottilissimi, anche grazie alla capillarità, e raggiunge le foglie.'},
+  {t:'capillarita',img:SVG.sugar(),q:'Appoggi una zolletta di zucchero in un po’ di caffè. Che cosa succede?',o:['Il caffè sale dentro la zolletta e la colora dal basso verso l’alto','Il caffè resta tutto nel piattino','La zolletta diventa più bianca','La zolletta si alza e vola via'],a:0,e:'Tra i granelli di zucchero ci sono spazi piccolissimi: il caffè ci entra e risale per capillarità.'},
+  {t:'capillarita',img:SVG.walking(),q:'Due bicchieri sono collegati da un ponte di carta assorbente: il primo è pieno d’acqua, il secondo era vuoto. Che cosa succede dopo qualche ora?',o:['L’acqua passa lungo la carta e arriva anche nel secondo bicchiere','L’acqua resta tutta nel primo bicchiere','La carta si scioglie e sparisce','L’acqua del primo bicchiere diventa ghiaccio'],a:0,e:'L’acqua risale nella carta per capillarità, la attraversa e scende nel bicchiere vuoto.'},
+  {t:'capillarita',img:SVG.sponge(),q:'Appoggi una spugna asciutta su una pozza d’acqua: dopo poco si bagna anche la parte di sopra. Perché?',o:['L’acqua risale nei buchini sottili della spugna: è la capillarità','La spugna è fatta d’acqua','L’acqua cade dall’alto sulla spugna','La spugna è una calamita per l’acqua'],a:0,e:'La spugna è piena di buchini e canali sottili: l’acqua ci entra e risale verso l’alto. È ancora la capillarità.'},
+  /* solvente */
+  {t:'solvente',img:SVG.dissolve(),q:'Metti un cucchiaino di sale nell’acqua e mescoli: dopo un po’ non lo vedi più. Dove è finito il sale?',o:['È ancora nell’acqua: si è sciolto in particelle piccolissime','È sparito per sempre','È volato via nell’aria','Si è trasformato in acqua'],a:0,e:'Il sale si scioglie: si divide in particelle così piccole che non si vedono più. Se assaggi, l’acqua è salata: il sale c’è ancora!'},
+  {t:'solvente',img:SVG.solute(),q:'Nell’acqua salata l’acqua è il solvente, cioè quella che scioglie. Come si chiama il sale, la sostanza che viene sciolta?',o:['Soluto','Solvente','Vapore','Sapone'],a:0,e:'Il solvente scioglie (l’acqua), il soluto viene sciolto (il sale). Insieme formano una soluzione.'},
+  {t:'solvente',img:SVG.evaporate(),q:'Lasci un piattino di acqua salata al sole per qualche giorno. Che cosa trovi alla fine?',o:['Piccoli cristalli di sale bianco','Niente: anche il sale è evaporato','Acqua dolce','Sabbia'],a:0,e:'L’acqua evapora e va nell’aria, il sale invece resta nel piattino sotto forma di cristalli. È così che nelle saline si ricava il sale dal mare.'},
+  {t:'solvente',img:SVG.saturated(),q:'Continui ad aggiungere sale nello stesso bicchiere d’acqua. A un certo punto che cosa succede?',o:['Il sale non si scioglie più e si deposita sul fondo','Il sale continua a sciogliersi per sempre','L’acqua diventa solida','L’acqua diventa colorata'],a:0,e:'Un bicchiere d’acqua può sciogliere solo una certa quantità di sale. Quando non ne scioglie più, la soluzione è satura e il sale in più resta sul fondo.'},
+  {t:'solvente',img:SVG.hotCold(),q:'Vuoi far sciogliere il sale più in fretta. Che cosa conviene fare?',o:['Usare acqua calda e mescolare','Usare acqua ghiacciata e non toccarla','Mettere il bicchiere al buio','Aggiungere un po’ di sabbia'],a:0,e:'Nell’acqua calda le particelle si muovono più veloci, e mescolando il sale incontra sempre acqua nuova: così si scioglie prima.'},
+  {t:'solvente',img:SVG.saltSand(),q:'Metti del sale in un bicchiere d’acqua e della sabbia in un altro, poi mescoli. Che cosa vedi dopo un po’?',o:['Il sale si è sciolto, la sabbia no e resta sul fondo','Si sono sciolti tutti e due','Non si è sciolto nessuno dei due','La sabbia si è sciolta, il sale no'],a:0,e:'L’acqua scioglie bene i sali, ma non scioglie tutto: la sabbia non si scioglie e si deposita sul fondo.'}
+];
+const L='ABCD';
+let sel,order,i,score,answers;
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const box$=document.getElementById('quiz');
+function menu(){
+  const n=t=>Q.filter(q=>q.t===t).length;
+  box$.innerHTML=`<p class="qtext">Su che cosa vuoi allenarti?</p><div class="opts">
+    <button class="opt" data-t="all"><b>${Q.length}</b><span>Tutte le domande</span></button>
+    ${Object.entries(TOPICS).map(([k,v])=>`<button class="opt" data-t="${k}"><b>${n(k)}</b><span>${v}</span></button>`).join('')}</div>`;
+  box$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>start(b.dataset.t));
+}
+function start(t){sel=t;order=Q.filter(q=>t==='all'||q.t===t).map(q=>({...q,perm:shuffle([0,1,2,3])}));i=0;score=0;answers=[];render()}
+function render(){
+  const q=order[i],n=order.length;
+  box$.innerHTML=`<div class="progress"><div style="width:${i/n*100}%"></div></div>
+   <div class="meta"><span>Domanda ${i+1} di ${n}</span><span>Punti: ${score}</span></div>
+   <div class="qimg">${q.img}</div><p class="qtext">${q.q}</p>
+   <div class="opts">${q.perm.map((p,k)=>`<button class="opt" data-p="${p}"><b>${L[k]}</b><span>${q.o[p]}</span></button>`).join('')}</div>
+   <div class="fb" id="fb"></div>
+   <div class="actions"><button class="btn" id="next" disabled>${i<n-1?'Avanti →':'Vedi il risultato'}</button></div>`;
+  box$.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.p));
+  document.getElementById('next').onclick=()=>{i++; i<n?render():result(); box$.scrollIntoView({behavior:'smooth',block:'start'})};
+}
+function choose(p){
+  const q=order[i],ok=p===q.a; if(ok)score++; answers.push({ok,chosen:q.o[p]});
+  box$.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.p;if(v===q.a)b.classList.add('ok');else if(v===p)b.classList.add('ko')});
+  const fb=document.getElementById('fb');fb.className='fb show '+(ok?'ok':'ko');
+  fb.innerHTML=(ok?'<b>Esatto!</b> ':'<b>Non proprio.</b> La risposta giusta è: <b>'+q.o[q.a]+'</b>. ')+q.e;
+  box$.querySelector('.meta span:last-child').textContent='Punti: '+score;
+  document.getElementById('next').disabled=false;
+}
+function result(){
+  const n=order.length,r=score/n;
+  const msg=r>=.9?'Ottimo lavoro! 🎉':r>=.7?'Bene, ci sei quasi! 👍':r>=.5?'Sufficiente: ripassa le schede. 📘':'Rileggi le schede e riprova. 💪';
+  box$.innerHTML=`<div class="progress"><div style="width:100%"></div></div><div class="result">
+    <p style="margin:0;color:var(--muted);font-weight:700">Risultato${sel==='all'?'':' – '+TOPICS[sel]}</p><div class="score">${score} / ${n}</div><p style="font-weight:700">${msg}</p>
+    <div class="review">${order.map((q,k)=>`<div class="${answers[k].ok?'r-ok':'r-ko'}">${answers[k].ok?'✅':'❌'} <b>${k+1}.</b> ${q.q.split('.').slice(-1)[0].trim()||q.q} — <b>${q.o[q.a]}</b>${answers[k].ok?'':` <span style="color:#7c2d12">(hai risposto: ${answers[k].chosen})</span>`}</div>`).join('')}</div>
+    <button class="btn" id="again">Ricomincia</button><button class="btn" id="menu">Cambia argomento</button><button class="btn" id="todef" style="background:#5f6670">Ripassa le schede</button></div>`;
+  document.getElementById('again').onclick=()=>start(sel);
+  document.getElementById('menu').onclick=menu;
+  document.getElementById('todef').onclick=()=>show('def');
+}
+/* ---------- Tabs ---------- */
+function show(v){
+  document.getElementById('view-def').hidden=v!=='def';document.getElementById('view-quiz').hidden=v!=='quiz';
+  document.getElementById('tab-def').setAttribute('aria-selected',v==='def');document.getElementById('tab-quiz').setAttribute('aria-selected',v==='quiz');
+  try{history.replaceState(null,'','#'+(v==='quiz'?'quiz':'schede'))}catch(e){}
+}
+document.getElementById('tab-def').onclick=()=>show('def');
+document.getElementById('tab-quiz').onclick=()=>show('quiz');
+menu();
+if(location.hash==='#quiz')show('quiz');
+window.addEventListener('hashchange',()=>show(location.hash==='#quiz'?'quiz':'def'));
+</script>
+</body>
+</html>
